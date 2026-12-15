@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "title": "Your reservation",
+  "pickup": "Pickup",
+  "distance": "Distance",
+  "temperature": "Temperature",
+  "consumption": "Fuel consumption",
+  "price": "Price",
+  "speedSign": "Local speed-limit sign",
+  "confirm": "Confirm reservation"
+}

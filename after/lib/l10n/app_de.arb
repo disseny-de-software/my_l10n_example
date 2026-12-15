@@ -1,0 +1,11 @@
+{
+  "@@locale": "de",
+  "title": "Ihre Reservierung",
+  "pickup": "Abholung",
+  "distance": "Entfernung",
+  "temperature": "Temperatur",
+  "consumption": "Kraftstoffverbrauch",
+  "price": "Preis",
+  "speedSign": "Lokales Tempolimitschild",
+  "confirm": "Reservierung bestätigen"
+}
