@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-
-//import 'package:material_ui/material_ui.dart';
 import 'l10n/app_localizations.dart';
 import 'market_presentation.dart';
 
@@ -10,8 +8,6 @@ const distanceKm = 20.0;
 const temperatureC = 20.0;
 const fuelLitresPer100Km = 6.7;
 final pickupTime = DateTime(2026, 12, 14, 15, 30);
-// These are market-specific example prices, NOT currency conversions.
-const priceUsd = 45.0;
 const priceEur = 38.0;
 
 class CarShareApp extends StatefulWidget {
@@ -68,7 +64,7 @@ class _CarShareAppState extends State<CarShareApp> {
               ListTile(
                   leading: const Icon(Icons.payments),
                   title: Text(l10n.price),
-                  subtitle: Text(market.price())),
+                  subtitle: Text(market.price(priceEur))),
               ListTile(
                   leading: Image.asset(market.speedSign, width: 40),
                   title: Text(l10n.speedSign)),

@@ -8,6 +8,14 @@ class MarketPresentation {
 
   const MarketPresentation(this.locale);
 
+  double _kmsToMiles(km) => km / 1.609344;
+
+  double _celsiusToFarenheit(celsius) => celsius * 9.0 / 5.0 + 32.0;
+
+  double _litersPer100KmToMilesPerGallon(liters) => 235.214583 / liters;
+
+  double _EurToUsd(euros) => euros * 1.10;
+
   bool get isUs => locale.countryCode == 'US';
 
   String get carImage =>
@@ -21,20 +29,19 @@ class MarketPresentation {
   String time(DateTime value) => DateFormat.jm(locale.toString()).format(value);
 
   String distance(double km) => isUs
-      ? '${(km / 1.609344).toStringAsFixed(1)} mi'
+      ? '${_kmsToMiles(km).toStringAsFixed(1)} mi'
       : '${km.toStringAsFixed(0)} km';
 
-  String temperature(double c) => isUs
-      ? '${(c * 9 / 5 + 32).toStringAsFixed(0)} °F'
-      : '${c.toStringAsFixed(0)} °C';
+  String temperature(double celsius) => isUs
+      ? '${_celsiusToFarenheit(celsius).toStringAsFixed(0)} °F'
+      : '${celsius.toStringAsFixed(0)} °C';
 
   String fuel(double litresPer100Km) => isUs
-      ? '${(235.214583 / litresPer100Km).toStringAsFixed(0)} mpg (US)'
+      ? '${_litersPer100KmToMilesPerGallon(litresPer100Km).toStringAsFixed(0)} mpg (US)'
       : '${litresPer100Km.toStringAsFixed(1)} L/100 km';
 
-  // Market-specific prices, not currency conversion.
-  String price() => NumberFormat.simpleCurrency(
+  String price(euros) => NumberFormat.simpleCurrency(
         locale: locale.toString(),
         name: isUs ? 'USD' : 'EUR',
-      ).format(isUs ? 45.0 : 38.0);
+      ).format(isUs ? _EurToUsd(euros) : euros);
 }

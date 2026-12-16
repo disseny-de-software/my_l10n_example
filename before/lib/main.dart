@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-//import 'package:material_ui/material_ui.dart';
-
 import 'package:intl/intl.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -10,8 +8,6 @@ const distanceKm = 20.0;
 const temperatureC = 20.0;
 const fuelLitresPer100Km = 6.7;
 final pickupTime = DateTime(2026, 12, 14, 15, 30);
-// These are market-specific example prices, NOT currency conversions.
-const priceUsd = 45.0;
 const priceEur = 38.0;
 
 class CarShareApp extends StatefulWidget {
@@ -24,24 +20,31 @@ class CarShareApp extends StatefulWidget {
 class _CarShareAppState extends State<CarShareApp> {
   bool us = true;
 
+  double _kmsToMiles(km) => km / 1.609344;
+
+  double _celsiusToFarenheit(celsius) => celsius * 9.0 / 5.0 + 32.0;
+
+  double _litersPer100KmToMilesPerGallon(liters) => 235.214583 / liters;
+
+  double _EurToUsd(euros) => euros * 1.10;
+
   @override
   Widget build(BuildContext context) {
     final locale = us ? 'en_US' : 'de_DE';
     final date = DateFormat.yMd(locale).format(pickupTime);
     final time = DateFormat.jm(locale).format(pickupTime);
     final distance = us
-        ? '${(distanceKm / 1.609344).toStringAsFixed(1)} mi'
+        ? '${_kmsToMiles(distanceKm).toStringAsFixed(1)} mi'
         : '${distanceKm.toStringAsFixed(0)} km';
     final temp = us
-        ? '${(temperatureC * 9 / 5 + 32).toStringAsFixed(0)} °F'
+        ? '${_celsiusToFarenheit(temperatureC).toStringAsFixed(0)} °F'
         : '${temperatureC.toStringAsFixed(0)} °C';
-    final mpg = 235.214583 / fuelLitresPer100Km;
     final consumption = us
-        ? '${mpg.toStringAsFixed(0)} mpg (US)'
+        ? '${_litersPer100KmToMilesPerGallon(fuelLitresPer100Km).toStringAsFixed(0)} mpg (US)'
         : '${fuelLitresPer100Km.toStringAsFixed(1)} L/100 km';
     final price =
         NumberFormat.simpleCurrency(locale: locale, name: us ? 'USD' : 'EUR')
-            .format(us ? priceUsd : priceEur);
+            .format(us ? _EurToUsd(priceEur) : priceEur);
     return MaterialApp(
       locale: Locale(us ? 'en' : 'de', us ? 'US' : 'DE'),
       supportedLocales: const [Locale('en', 'US'), Locale('de', 'DE')],
@@ -64,7 +67,9 @@ class _CarShareAppState extends State<CarShareApp> {
           ),
           const SizedBox(height: 18),
           Image.asset(
-              us ? 'assets/images/american_car.jpg' : 'assets/images/german_car.jpg',
+              us
+                  ? 'assets/images/american_car.jpg'
+                  : 'assets/images/german_car.jpg',
               height: 150),
           const SizedBox(height: 12),
           Text(us ? 'Ford Mustang' : 'VW Golf',
