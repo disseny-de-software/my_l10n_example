@@ -1,5 +1,5 @@
 name: carshare_after
-description: Teaching demo: car-sharing localization after
+description: Teaching demo car-sharing localization after
 publish_to: none
 version: 1.0.0+1
 environment:
